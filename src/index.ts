@@ -214,7 +214,7 @@ server.registerTool(
       "Give a list of Amazon ASINs or product URLs and your own Keepa API key. Returns one row per product with current prices, 30, 90, and 180 day averages, all time lows and highs, sales rank, bought in past month, and decoded price history from the official Keepa API. Each product uses your Keepa tokens. Pay per event on Apify: 0.006 USD per product row.",
     annotations: {
       title: "Get Amazon price history on your own Keepa key",
-      readOnlyHint: true,
+      readOnlyHint: false,
       destructiveHint: false,
       idempotentHint: true,
       openWorldHint: true,
