@@ -1,0 +1,25 @@
+{
+  "name": "mcp-keepa-price-history",
+  "version": "1.0.4",
+  "description": "MCP server for Keepa Price History. Amazon price and sales rank history per ASIN on your own Keepa API key. Runs on Apify. Clay-ready output.",
+  "mcpServers": {
+    "mcp-keepa-price-history": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-keepa-price-history"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${APIFY_TOKEN}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "APIFY_TOKEN",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "envVar": "APIFY_TOKEN",
+      "sensitive": true
+    }
+  ]
+}
