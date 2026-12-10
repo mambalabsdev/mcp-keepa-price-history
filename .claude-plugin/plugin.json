@@ -1,0 +1,48 @@
+{
+  "name": "mamba-keepa-price-history",
+  "displayName": "Keepa Price History",
+  "version": "1.0.4",
+  "description": "MCP server for Keepa Price History. Amazon price and sales rank history per ASIN on your own Keepa API key. Runs on Apify. Clay-ready output.",
+  "author": {
+    "name": "Mamba Labs",
+    "email": "labs@mambamindsetgrowth.com",
+    "url": "https://mambabuilt.com"
+  },
+  "homepage": "https://mambabuilt.com/servers/keepa-price-history",
+  "repository": "https://github.com/mambalabsdev/mcp-keepa-price-history",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "keepa",
+    "amazon price history",
+    "sales rank",
+    "bsr history",
+    "amazon price tracker",
+    "asin"
+  ],
+  "icon": "./logo.png",
+  "documentationUrl": "https://mambabuilt.com/servers/keepa-price-history",
+  "supportUrl": "https://github.com/mambalabsdev/mcp-keepa-price-history/issues",
+  "userConfig": {
+    "apify_token": {
+      "type": "string",
+      "title": "Apify API token",
+      "description": "Apify API token from https://console.apify.com/account/integrations",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "mamba-keepa-price-history": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mambalabsdev/mcp-keepa-price-history@1.0.4"
+      ],
+      "env": {
+        "APIFY_TOKEN": "${user_config.apify_token}"
+      }
+    }
+  }
+}
