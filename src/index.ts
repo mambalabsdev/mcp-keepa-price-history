@@ -211,7 +211,7 @@ server.registerTool(
   {
     title: "Get Amazon price history on your own Keepa key",
     description:
-      "Give a list of Amazon ASINs or product URLs and your own Keepa API key. Returns one row per product with current prices, 30, 90, and 180 day averages, all time lows and highs, sales rank, bought in past month, and decoded price history from the official Keepa API. Each product uses your Keepa tokens. Pay per event on Apify: 0.006 USD per product row.",
+      "Give a list of Amazon ASINs or product URLs and your own Keepa API key. Returns one row per product with current prices, 30, 90, and 180 day averages, all time lows and highs, sales rank, bought in past month, and decoded price history from the official Keepa API. Each product uses your Keepa tokens. Pay per event on Apify: 0.006 USD per product row. Each row also carries deal fields: price_new_vs_avg30_pct, price_new_vs_avg90_pct, at_lowest_new_price, and below_alert_price.",
     annotations: {
       title: "Get Amazon price history on your own Keepa key",
       readOnlyHint: false,
@@ -230,6 +230,7 @@ server.registerTool(
       max_age_hours: z.number().optional().describe("Number, default 24. Keepa refreshes a product from Amazon first when its data is older than this. 0 always refreshes (1 extra Keepa token when the data is under 1 hour old). Higher values are faster."),
       max_asins: z.number().optional().describe("Number, default 100, at most 10000. ASINs past this count are not read."),
       max_wait_seconds: z.number().optional().describe("Number, default 300, at most 3000. When your Keepa token bucket is empty, the actor waits for it to refill. Waiting is earned at 20 seconds per product row delivered in this run, up to this many seconds in total, so an empty bucket at the start ends the run at once with one free row. After that the remaining ASINs get one free row that says so."),
+      alert_below_price: z.string().optional().describe("Optional. A price in the marketplace currency, for example 49.99. Each row then carries below_alert_price, true when the lowest new price is at or under it. Uses no extra Keepa tokens."),
       max_charge_usd: z.string().optional().describe("Optional. The run stops before a charge that would pass this amount. Summary rows are always returned."),
     },
   },

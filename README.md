@@ -87,6 +87,7 @@ Every buyer facing input of the actor. Omitted inputs take the actor's own defau
 | `max_age_hours` | number | no | Number, default 24. Keepa refreshes a product from Amazon first when its data is older than this. 0 always refreshes (1 extra Keepa token when the data is under 1 hour old). Higher values are faster. |
 | `max_asins` | number | no | Number, default 100, at most 10000. ASINs past this count are not read. |
 | `max_wait_seconds` | number | no | Number, default 300, at most 3000. When your Keepa token bucket is empty, the actor waits for it to refill. Waiting is earned at 20 seconds per product row delivered in this run, up to this many seconds in total, so an empty bucket at the start ends the run at once with one free row. After that the remaining ASINs get one free row that says so. |
+| `alert_below_price` | string | no | Optional. A price in the marketplace currency, for example 49.99. Each row then carries below_alert_price, true when the lowest new price is at or under it. Uses no extra Keepa tokens. |
 | `max_charge_usd` | string | no | Optional. The run stops before a charge that would pass this amount. Summary rows are always returned. |
 
 ## Pricing
